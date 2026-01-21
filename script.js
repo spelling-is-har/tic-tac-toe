@@ -13,10 +13,12 @@ function game() {
       for (let j = 0; j < 3; j++) {
         if (gameBoard[i][j] === position) {
           gameBoard[i][j] = player.piece;
+          console.table(gameBoard);
+          return;
         }
       }
     }
-    console.table(gameBoard);
+    throw Error("That was not a valid move");
   };
 
   const checkWinner = () => {
@@ -56,11 +58,13 @@ function game() {
       console.log(gameBoard[1][1] + "wins diagonally");
       return gameBoard[1][1];
     }
+    return false;
   };
 
   return { gameBoard, makeMove, checkWinner };
 }
 
+// function to create a new player with a name and a piece assignment
 function Player(name, piece) {
   this.name = name;
   this.piece = piece;
@@ -70,3 +74,37 @@ const gameState = game();
 
 const player1 = new Player("Jon", "x");
 const player2 = new Player("Maddy", "o");
+
+playGame(player1, player2, gameState);
+
+function playRound(player, move, gameState) {
+  gameState.makeMove(player, move);
+  const winner = gameState.checkWinner();
+  if (winner) {
+    return winner;
+  } else {
+    return false;
+  }
+}
+
+function playGame(player1, player2, gameState) {
+  //9 is the maxiumum number of moves that can be made in the game, if no winner has been found by the 9th move then the game will be a draw
+  const maxMoves = 9;
+  let round = false;
+
+  for (let i = 0; i < maxMoves; i++) {
+    //if round is truthy then that is the winner
+    if (round) {
+      console.log("The game is over and " + round + "won");
+      return;
+    }
+    let move = prompt("choose your move");
+    //keeps track of whether i is odd or even to ensure that the players are taking turns.
+    if (i % 2 === 0) {
+      playRound(player1, Number(move), gameState);
+    } else {
+      playRound(player2, Number(move), gameState);
+    }
+  }
+  console.log("Draw baby");
+}
