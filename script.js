@@ -12,14 +12,14 @@ function game() {
     for (let i = 0; i < 3; i++) {
       for (let j = 0; j < 3; j++) {
         if (gameBoard[i][j] === position) {
-          gameBoard[i][j] = player;
+          gameBoard[i][j] = player.piece;
         }
       }
     }
     console.table(gameBoard);
   };
 
-  const checkWinner = (player) => {
+  const checkWinner = () => {
     //loops over the outer gameboard array and checks for matches in the row
     for (let i = 0; i < 3; i++) {
       if (
@@ -61,7 +61,12 @@ function game() {
   return { gameBoard, makeMove, checkWinner };
 }
 
+function Player(name, piece) {
+  this.name = name;
+  this.piece = piece;
+}
+
 const gameState = game();
 
-const player1 = "x";
-const player2 = "o";
+const player1 = new Player("Jon", "x");
+const player2 = new Player("Maddy", "o");
