@@ -1,5 +1,5 @@
 //Gameboard object
-function game() {
+const gameState = (function () {
   //using blank strings to break up the gameboard array to allow for checks to see if there are contiguous naughts or crosses
   const gameBoard = [
     [0, 1, 2],
@@ -62,15 +62,13 @@ function game() {
   };
 
   return { gameBoard, makeMove, checkWinner };
-}
+})();
 
 // function to create a new player with a name and a piece assignment
 function Player(name, piece) {
   this.name = name;
   this.piece = piece;
 }
-
-const gameState = game();
 
 const player1 = new Player("Jon", "x");
 const player2 = new Player("Maddy", "o");
@@ -90,20 +88,22 @@ function playRound(player, move, gameState) {
 function playGame(player1, player2, gameState) {
   //9 is the maxiumum number of moves that can be made in the game, if no winner has been found by the 9th move then the game will be a draw
   const maxMoves = 9;
+
+  // variable to keep track of the winner state. If round is false then there has not been a winner
   let round = false;
 
   for (let i = 0; i < maxMoves; i++) {
     //if round is truthy then that is the winner
     if (round) {
-      console.log("The game is over and " + round + "won");
+      console.log("The game is over and " + round + " won");
       return;
     }
     let move = prompt("choose your move");
     //keeps track of whether i is odd or even to ensure that the players are taking turns.
     if (i % 2 === 0) {
-      playRound(player1, Number(move), gameState);
+      round = playRound(player1, Number(move), gameState);
     } else {
-      playRound(player2, Number(move), gameState);
+      round = playRound(player2, Number(move), gameState);
     }
   }
   console.log("Draw baby");
