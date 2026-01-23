@@ -81,14 +81,18 @@ h6 {
 body {
   display: grid;
   grid-template-columns: 1fr 4fr;
+  height: 100%;
 }
 
 .cell {
   background-color: antiquewhite;
+  width: 100%;
+  height: 100%;
 }
 
 .board-container {
   display: grid;
+  grid-column: 2/3;
   grid-template-columns: repeat(3, 1fr);
   gap: 5%;
 }

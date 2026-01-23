@@ -1,5 +1,4 @@
 //TODO:
-// check if its a valid move
 // if its a draw
 
 //Gameboard object
@@ -13,6 +12,7 @@ const gameState = (function () {
 
   //function to edit the gameboard array and change one of the numbers
   const makeMove = (player, position) => {
+    //if the position is not a number than someone has moved there and therefore it is not a valid move.
     if (!Number.isInteger(position)) {
       throw Error("Someone else has moved there!");
     }
@@ -66,6 +66,17 @@ const gameState = (function () {
       console.log(gameBoard[1][1] + "wins diagonally");
       return gameBoard[1][1];
     }
+
+    //checks for draw first by making sure that there are no numbers left
+    let drawCount = 9;
+    for (let row in gameBoard) {
+      for (let column in gameBoard[row]) {
+        if (Number.isInteger(gameBoard[row][column])) drawCount--;
+      }
+    }
+
+    if (drawCount === 9) return "This game is a draw";
+
     return false;
   };
 
@@ -98,17 +109,11 @@ const gameController = (function () {
   function playRound(player, move, gameState) {
     gameState.makeMove(player, move);
     const winner = gameState.checkWinner();
-    if (winner) {
-      return winner;
-    } else {
-      return false;
-    }
+    console.log(winner + " wins");
   }
 
   //keeps track of which players turn it is using odds or even.
-  //8 is the maximum possible turns, if the turn reaches that number than it must be a draw.
   let turn = 0;
-  const maxTurn = 8;
   const checkTurn = () => {
     if (turn % 2 === 0) {
       return player1;
@@ -118,9 +123,8 @@ const gameController = (function () {
   };
 
   const addTurn = () => ++turn;
-  const minusTurn = () => --turn;
 
-  return { playRound, checkTurn, addTurn, minusTurn };
+  return { playRound, checkTurn, addTurn };
 })();
 
 // function to create a new player with a name and a piece assignment
