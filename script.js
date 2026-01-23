@@ -61,7 +61,20 @@ const gameState = (function () {
     return false;
   };
 
-  return { gameBoard, makeMove, checkWinner };
+  const buildBoard = () => {
+    for (let row in gameBoard) {
+      for (let column in gameBoard[row]) {
+        const boardContainer = document.querySelector(".board-container");
+
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.innerText = gameBoard[row][column];
+        boardContainer.append(cell);
+      }
+    }
+  };
+
+  return { gameBoard, makeMove, checkWinner, buildBoard };
 })();
 
 // function to create a new player with a name and a piece assignment
@@ -73,7 +86,10 @@ function Player(name, piece) {
 const player1 = new Player("Jon", "x");
 const player2 = new Player("Maddy", "o");
 
-playGame(player1, player2, gameState);
+gameState.buildBoard();
+
+// playgame disabled whilst building UI
+// playGame(player1, player2, gameState);
 
 function playRound(player, move, gameState) {
   gameState.makeMove(player, move);
@@ -85,26 +101,28 @@ function playRound(player, move, gameState) {
   }
 }
 
-function playGame(player1, player2, gameState) {
-  //9 is the maxiumum number of moves that can be made in the game, if no winner has been found by the 9th move then the game will be a draw
-  const maxMoves = 9;
+// playGame commented out whilst building UI
 
-  // variable to keep track of the winner state. If round is false then there has not been a winner
-  let round = false;
+// function playGame(player1, player2, gameState) {
+//   //9 is the maxiumum number of moves that can be made in the game, if no winner has been found by the 9th move then the game will be a draw
+//   const maxMoves = 9;
 
-  for (let i = 0; i < maxMoves; i++) {
-    //if round is truthy then that is the winner
-    if (round) {
-      console.log("The game is over and " + round + " won");
-      return;
-    }
-    let move = prompt("choose your move");
-    //keeps track of whether i is odd or even to ensure that the players are taking turns.
-    if (i % 2 === 0) {
-      round = playRound(player1, Number(move), gameState);
-    } else {
-      round = playRound(player2, Number(move), gameState);
-    }
-  }
-  console.log("Draw baby");
-}
+//   // variable to keep track of the winner state. If round is false then there has not been a winner
+//   let round = false;
+
+//   for (let i = 0; i < maxMoves; i++) {
+//     //if round is truthy then that is the winner
+//     if (round) {
+//       console.log("The game is over and " + round + " won");
+//       return;
+//     }
+//     let move = prompt("choose your move");
+//     //keeps track of whether i is odd or even to ensure that the players are taking turns.
+//     if (i % 2 === 0) {
+//       round = playRound(player1, Number(move), gameState);
+//     } else {
+//       round = playRound(player2, Number(move), gameState);
+//     }
+//   }
+//   console.log("Draw baby");
+// }
