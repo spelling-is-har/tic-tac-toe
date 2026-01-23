@@ -9,5 +9,27 @@
   </head>
   <body>
     <div class="board-container"></div>
+
+    <div class="players-container">
+      <form action="#" method="post" id="players">
+        <label for="player-one">X</label>
+        <input
+          type="text"
+          name="player-one"
+          id="player-one"
+          autocomplete="on"
+          required
+        />
+        <label for="player-two">O</label>
+        <input
+          type="text"
+          name="player-two"
+          id="player-two"
+          autocomplete="on"
+          required
+        />
+        <button type="submit" form="players">Play Game!</button>
+      </form>
+    </div>
   </body>
 </html>

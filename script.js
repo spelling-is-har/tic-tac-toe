@@ -1,6 +1,3 @@
-//TODO:
-// if its a draw
-
 //Gameboard object
 const gameState = (function () {
   //using blank strings to break up the gameboard array to allow for checks to see if there are contiguous naughts or crosses
@@ -29,15 +26,14 @@ const gameState = (function () {
     throw Error("That was not a valid move");
   };
 
-  const checkWinner = () => {
+  const checkWinner = (player) => {
     //loops over the outer gameboard array and checks for matches in the row
     for (let i = 0; i < 3; i++) {
       if (
         gameBoard[i][0] === gameBoard[i][1] &&
         gameBoard[i][0] === gameBoard[i][2]
       ) {
-        console.log(gameBoard[i][0] + " wins horizontally");
-        return gameBoard[i][0];
+        return player;
       }
     }
 
@@ -47,8 +43,7 @@ const gameState = (function () {
         gameBoard[0][i] === gameBoard[1][i] &&
         gameBoard[0][i] === gameBoard[2][i]
       ) {
-        console.log(gameBoard[0][i] + " wins vertically");
-        return gameBoard[0][i];
+        return player;
       }
     }
 
@@ -57,14 +52,12 @@ const gameState = (function () {
       gameBoard[1][1] === gameBoard[0][0] &&
       gameBoard[1][1] === gameBoard[2][2]
     ) {
-      console.log(gameBoard[1][1] + " wins diagonally");
-      return gameBoard[1][1];
+      return player;
     } else if (
       gameBoard[1][1] === gameBoard[0][2] &&
       gameBoard[1][1] === gameBoard[2][0]
     ) {
-      console.log(gameBoard[1][1] + "wins diagonally");
-      return gameBoard[1][1];
+      return player;
     }
 
     //checks for draw first by making sure that there are no numbers left
@@ -77,6 +70,7 @@ const gameState = (function () {
 
     if (drawCount === 9) return "This game is a draw";
 
+    //returns false if there was no winners or it was not a draw
     return false;
   };
 
@@ -87,14 +81,22 @@ const gameState = (function () {
 
         const cell = document.createElement("div");
         cell.classList.add("cell");
-        cell.innerText = gameBoard[row][column];
+        cell.dataset.id = gameBoard[row][column];
+
+        //Check to see if a move has been made on this cell. If it has, then display it
+        if (!Number.isInteger(gameBoard[row][column])) {
+          cell.innerText = gameBoard[row][column];
+        }
 
         cell.addEventListener("click", (event) => {
+          // cell.innerText = gameController.checkTurn().piece;
           gameController.playRound(
             gameController.checkTurn(),
             gameBoard[row][column],
             gameState,
           );
+          boardContainer.innerHTML = "";
+          buildBoard();
         });
         boardContainer.append(cell);
       }
@@ -105,10 +107,13 @@ const gameState = (function () {
 })();
 
 const gameController = (function () {
+  let player1 = null;
+  let player2 = null;
+
   //plays a round
   function playRound(player, move, gameState) {
     gameState.makeMove(player, move);
-    const winner = gameState.checkWinner();
+    const winner = gameState.checkWinner(player);
     console.log(winner + " wins");
   }
 
@@ -122,9 +127,20 @@ const gameController = (function () {
     }
   };
 
+  //function to iterate over turns
   const addTurn = () => ++turn;
 
-  return { playRound, checkTurn, addTurn };
+  //function to reset turns for the start of a new game
+  const resetTurns = () => (turn = 0);
+
+  //sets the players
+  const playerSetter = (playerOne, playerTwo) => {
+    if (!playerOne || !playerTwo) throw Error("Both players not set");
+    player1 = playerOne;
+    player2 = playerTwo;
+  };
+
+  return { playRound, checkTurn, addTurn, playerSetter, resetTurns };
 })();
 
 // function to create a new player with a name and a piece assignment
@@ -133,7 +149,14 @@ function Player(name, piece) {
   this.piece = piece;
 }
 
-const player1 = new Player("Jon", "x");
-const player2 = new Player("Maddy", "o");
+//player creation
+const playersForm = document.querySelector("#players");
+playersForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const player1 = new Player(document.querySelector("#player-one").value, "x");
+
+  const player2 = new Player(document.querySelector("#player-two").value, "o");
+  gameController.playerSetter(player1, player2);
+});
 
 gameState.buildBoard();
