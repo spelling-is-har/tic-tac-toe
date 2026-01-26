@@ -8,8 +8,6 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="board-container"></div>
-
     <div class="players-container">
       <form action="#" method="post" id="players">
         <label for="player-one">X</label>
@@ -20,6 +18,8 @@
           autocomplete="on"
           required
         />
+        <button type="submit" form="players">Play Game!</button>
+
         <label for="player-two">O</label>
         <input
           type="text"
@@ -28,8 +28,8 @@
           autocomplete="on"
           required
         />
-        <button type="submit" form="players">Play Game!</button>
       </form>
     </div>
+    <div class="board-container"></div>
   </body>
 </html>

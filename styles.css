@@ -1,6 +1,6 @@
 /* CSS RESET - https://www.joshwcomeau.com/css/custom-css-reset/ */
 
-/* 1. Use a more-intuitive box-sizing model */
+/* 1. Use a more-intuitive box-sizing model
 *,
 *::before,
 *::after {
@@ -20,8 +20,8 @@
 }
 
 body {
-  /* 4. Add accessible line-height */
-  line-height: 1.5;
+  /* 4. Add accessible line-height
+  line-height: 1.5; */
   /* 5. Improve text rendering */
   -webkit-font-smoothing: antialiased;
 }
@@ -75,24 +75,37 @@ h6 {
 #__next {
   isolation: isolate;
 }
+*/
 
 /* END CSS RESET */
 
 body {
   display: grid;
-  grid-template-columns: 1fr 4fr;
+  grid-template-columns: 1fr 1.7fr 1fr;
   height: 100%;
 }
 
 .cell {
+  text-transform: uppercase;
   background-color: antiquewhite;
-  width: 100px;
-  height: 100px;
+  min-height: 100px;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25vw;
 }
 
 .board-container {
+  gap: 2vw;
   display: grid;
   grid-column: 2/3;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5%;
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
+  margin: 2vw;
+}
+
+.players-container {
+  grid-column: 2/3;
+  display: flex;
+  justify-content: center;
 }
