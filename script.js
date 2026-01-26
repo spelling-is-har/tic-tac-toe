@@ -1,11 +1,19 @@
 //Gameboard object
 const gameState = (function () {
   //using blank strings to break up the gameboard array to allow for checks to see if there are contiguous naughts or crosses
-  const gameBoard = [
+  let gameBoard = [
     [0, 1, 2],
     [3, 4, 5],
     [6, 7, 8],
   ];
+
+  const resetGameboard = () => {
+    gameBoard = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+    ];
+  };
 
   //function to edit the gameboard array and change one of the numbers
   const makeMove = (player, position) => {
@@ -75,10 +83,12 @@ const gameState = (function () {
   };
 
   const buildBoard = () => {
+    const boardContainer = document.querySelector(".board-container");
+
+    boardContainer.innerHTML = "";
+
     for (let row in gameBoard) {
       for (let column in gameBoard[row]) {
-        const boardContainer = document.querySelector(".board-container");
-
         const cell = document.createElement("div");
         cell.classList.add("cell");
         cell.dataset.id = gameBoard[row][column];
@@ -96,7 +106,6 @@ const gameState = (function () {
             gameBoard[row][column],
             gameState,
           );
-          boardContainer.innerHTML = "";
           buildBoard();
         });
         boardContainer.append(cell);
@@ -104,13 +113,12 @@ const gameState = (function () {
     }
   };
 
-  return { makeMove, checkWinner, buildBoard };
+  return { makeMove, checkWinner, buildBoard, resetGameboard };
 })();
 
 const gameController = (function () {
   let player1 = null;
   let player2 = null;
-  s;
   //plays a round
   function playRound(player, move, gameState) {
     gameState.makeMove(player, move);
@@ -170,10 +178,22 @@ function Player(name, piece) {
 const playersForm = document.querySelector("#players");
 playersForm.addEventListener("submit", (event) => {
   event.preventDefault();
+
+  //resets game array and builds a new gameboard
+  gameState.resetGameboard();
+  gameState.buildBoard();
+
+  //resets the turns counter
+  gameController.resetTurns();
+
+  //sets players
   const player1 = new Player(document.querySelector("#player-one").value, "x");
 
   const player2 = new Player(document.querySelector("#player-two").value, "o");
   gameController.playerSetter(player1, player2);
+
+  const gameStateDisplay = document.querySelector(".game-state-display");
+  gameStateDisplay.innerText = gameController.checkTurn().name + "'s turn.";
 });
 
 gameState.buildBoard();
