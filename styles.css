@@ -1,6 +1,6 @@
 /* CSS RESET - https://www.joshwcomeau.com/css/custom-css-reset/ */
 
-/* 1. Use a more-intuitive box-sizing model
+/* 1. Use a more-intuitive box-sizing model */
 *,
 *::before,
 *::after {
@@ -20,8 +20,8 @@
 }
 
 body {
-  /* 4. Add accessible line-height
-  line-height: 1.5; */
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
   /* 5. Improve text rendering */
   -webkit-font-smoothing: antialiased;
 }
@@ -75,14 +75,20 @@ h6 {
 #__next {
   isolation: isolate;
 }
-*/
 
 /* END CSS RESET */
 
+:root {
+  --charcoal: #565656;
+  --lavender-blush: #faf0f6;
+  --turquoise-surf: #04a7c8;
+  --orange: #faa916;
+}
+
 body {
   display: grid;
-  grid-template-columns: 1fr 1.7fr 1fr;
-  height: 100%;
+  grid-template-columns: 1fr 4fr 1fr;
+  background-color: var(--lavender-blush);
 }
 
 .cell {
@@ -94,18 +100,36 @@ body {
   justify-content: center;
   align-items: center;
   font-size: 25vw;
+  background:
+    linear-gradient(#6a6a6a, var(--charcoal)) padding-box,
+    linear-gradient(var(--charcoal), #6a6a6a) border-box;
+  border-radius: 20px;
+  border: 5px solid transparent;
+  box-shadow: 5px 10px 10px #6a6a6a87;
+}
+
+.cell.x {
+  color: var(--orange);
+}
+
+.cell.o {
+  color: var(--turquoise-surf);
+}
+
+.cell:hover {
+  transform: scale(1.05);
 }
 
 .board-container {
-  gap: 2vw;
+  gap: 1vw;
   display: grid;
   grid-column: 2/3;
-  grid-template-columns: repeat(3, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   margin: 2vw;
 }
 
 .players-container {
-  grid-column: 2/3;
+  grid-column: 1/4;
   display: flex;
   justify-content: center;
 }

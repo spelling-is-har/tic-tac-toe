@@ -86,6 +86,7 @@ const gameState = (function () {
         //Check to see if a move has been made on this cell. If it has, then display it
         if (!Number.isInteger(gameBoard[row][column])) {
           cell.innerText = gameBoard[row][column];
+          cell.classList.add(gameBoard[row][column]);
         }
 
         cell.addEventListener("click", (event) => {
