@@ -10,26 +10,31 @@
   <body>
     <div class="players-container">
       <form action="#" method="post" id="players">
-        <label for="player-one">X</label>
-        <input
-          type="text"
-          name="player-one"
-          id="player-one"
-          autocomplete="on"
-          required
-        />
-        <button type="submit" form="players">Play Game!</button>
+        <div class="player">
+          <label for="player-one">Player One</label>
+          <input
+            type="text"
+            name="player-one"
+            id="player-one"
+            autocomplete="on"
+            required
+          />
+        </div>
+        <button type="submit" form="players">New Game!</button>
 
-        <label for="player-two">O</label>
-        <input
-          type="text"
-          name="player-two"
-          id="player-two"
-          autocomplete="on"
-          required
-        />
+        <div class="player">
+          <label for="player-two">Player Two</label>
+          <input
+            type="text"
+            name="player-two"
+            id="player-two"
+            autocomplete="on"
+            required
+          />
+        </div>
       </form>
     </div>
+    <div class="game-state-display"></div>
     <div class="board-container"></div>
   </body>
 </html>

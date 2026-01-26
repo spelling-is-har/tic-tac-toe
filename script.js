@@ -115,7 +115,15 @@ const gameController = (function () {
   function playRound(player, move, gameState) {
     gameState.makeMove(player, move);
     const winner = gameState.checkWinner(player);
-    console.log(winner + " wins");
+    console.log(winner.name + " wins");
+
+    // Displays the game state to the user
+    const gameStateDisplay = document.querySelector(".game-state-display");
+    if (winner) {
+      gameStateDisplay.innerText = winner.name + " wins";
+    } else {
+      gameStateDisplay.innerText = checkTurn().name + "'s turn.";
+    }
   }
 
   //keeps track of which players turn it is using odds or even.
@@ -141,7 +149,13 @@ const gameController = (function () {
     player2 = playerTwo;
   };
 
-  return { playRound, checkTurn, addTurn, playerSetter, resetTurns };
+  return {
+    playRound,
+    checkTurn,
+    addTurn,
+    playerSetter,
+    resetTurns,
+  };
 })();
 
 // function to create a new player with a name and a piece assignment
