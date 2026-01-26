@@ -68,7 +68,7 @@ const gameState = (function () {
       }
     }
 
-    if (drawCount === 9) return "This game is a draw";
+    if (drawCount === 9) return "draw";
 
     //returns false if there was no winners or it was not a draw
     return false;
@@ -110,7 +110,7 @@ const gameState = (function () {
 const gameController = (function () {
   let player1 = null;
   let player2 = null;
-
+  s;
   //plays a round
   function playRound(player, move, gameState) {
     gameState.makeMove(player, move);
@@ -119,7 +119,9 @@ const gameController = (function () {
 
     // Displays the game state to the user
     const gameStateDisplay = document.querySelector(".game-state-display");
-    if (winner) {
+    if (winner === "draw") {
+      gameStateDisplay.innerText = "Draw";
+    } else if (winner) {
       gameStateDisplay.innerText = winner.name + " wins";
     } else {
       gameStateDisplay.innerText = checkTurn().name + "'s turn.";
